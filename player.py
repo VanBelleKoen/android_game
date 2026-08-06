@@ -10,11 +10,16 @@ class Player(CircleShape, pygame.sprite.Sprite):
 
   def triangle(self):
       forward = pygame.Vector2(0, 1).rotate(self.rotation)
-      right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
-      a = self.position + forward * self.radius
-      b = self.position - forward * self.radius - right
-      c = self.position - forward * self.radius + right
-      return [a, b, c]
+      right = pygame.Vector2(1, 0).rotate(self.rotation)
+
+      nose = self.position + forward * self.radius
+      left_nose = self.position + forward * (self.radius * 0.25) - right * (self.radius * 0.45)
+      left_tail = self.position - forward * (self.radius * 0.9) - right * (self.radius * 0.2)
+      rear = self.position - forward * (self.radius * 1.05)
+      right_tail = self.position - forward * (self.radius * 0.9) + right * (self.radius * 0.2)
+      right_nose = self.position + forward * (self.radius * 0.25) + right * (self.radius * 0.45)
+
+      return [nose, right_nose, right_tail, rear, left_tail, left_nose]
   
   def draw(self, screen):
       pygame.draw.polygon(screen, "white", self.triangle(), 2)
