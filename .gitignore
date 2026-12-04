@@ -1,2 +1,3 @@
 game_state.jsonl
-game_events.jsonl
+game_events.jsonl__pycache__/
+*.pyc
